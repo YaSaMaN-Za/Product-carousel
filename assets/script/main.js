@@ -36,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showSlide(currentSlide - 1);
     });
 
+    
     pageNums.forEach((num, index) => {
         num.addEventListener('click', () => {
             showSlide(index);
