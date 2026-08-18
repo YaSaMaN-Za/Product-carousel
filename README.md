@@ -5,6 +5,8 @@ Designed according to UI requirements for a university web design project.
 
 ![Demo Screenshot](./assets/image/logo.webp)
 
+=======
+
 ## ✨ Features
 - Product Slider: 3 products with smooth slide transitions
 - Navigation Arrows: Circular << >> buttons on both sides of the card
@@ -28,4 +30,8 @@ Designed according to UI requirements for a university web design project.
 ## 🚀 How to Run
 1. Clone the repository:
 `bash
+<<<<<<< HEAD
 git clone https://github.com/your-username/product-carousel.git
+=======
+git clone https://github.com/your-username/product-carousel.git
+>>>>>>> 7860e2817d5c79f842e9861836a927e65499e57e
