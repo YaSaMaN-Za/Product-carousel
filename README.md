@@ -3,7 +3,7 @@
 A responsive and elegant product carousel built with pure HTML, CSS, and JavaScript.  
 Designed according to UI requirements for a university web design project.
 
-![Demo Screenshot](./assets/image/logo.png)
+![Demo Screenshot](./assets/image/logo.webp)
 
 ## ✨ Features
 - Product Slider: 3 products with smooth slide transitions
