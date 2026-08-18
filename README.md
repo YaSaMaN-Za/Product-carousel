@@ -5,6 +5,7 @@ Designed according to UI requirements for a university web design project.
 
 ![Demo Screenshot](./assets/image/logo.webp)
 
+
 ## ✨ Features
 - Product Slider: 3 products with smooth slide transitions
 - Navigation Arrows: Circular << >> buttons on both sides of the card
