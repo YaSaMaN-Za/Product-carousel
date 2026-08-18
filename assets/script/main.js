@@ -1,34 +1,56 @@
-let slides = document.querySelectorAll(".slide");
-        let pageNums = document.querySelectorAll(".page-num");
-        let prevBtn = document.getElementById("prevBtn");
-        let nextBtn = document.getElementById("nextBtn");
-        let currentIndex = 0;
-        const totalSlides = slides.length;
+document.addEventListener('DOMContentLoaded', () => {
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageNums = document.querySelectorAll('.page-num');
+    const arrowBtns = document.querySelectorAll('.arrow-btn');
 
-        function showSlide(index) {
-          if(index >= totalSlides) currentIndex = 0;
-          else if(index < 0) currentIndex = totalSlides - 1;
-          else currentIndex = index;
+    let currentSlide = 0;
+    const totalSlides = slides.length;
 
-          slides.forEach((slide, i) => {
-            slide.classList.toggle("active", i === currentIndex);
-          });
-
-          pageNums.forEach((btn, i) => {
-            btn.classList.toggle("active", i === currentIndex);
-          });
+    function showSlide(index) {
+        if (index >= totalSlides) {
+            currentSlide = 0;
+        }
+        else if (index < 0) {
+            currentSlide = totalSlides - 1;
+        }
+        else {
+            currentSlide = index;
         }
 
-        nextBtn.addEventListener("click", () => {
-          showSlide(currentIndex + 1);
-        });
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[currentSlide].classList.add('active');
 
-        prevBtn.addEventListener("click", () => {
-          showSlide(currentIndex - 1);
-        });
+        pageNums.forEach(num => num.classList.remove('active'));
+        if(pageNums[currentSlide]) {
+            pageNums[currentSlide].classList.add('active');
+        }
+    }
 
-        pageNums.forEach((btn, i) => {
-          btn.addEventListener("click", () => {
-            showSlide(i);
-          });
+    nextBtn.addEventListener('click', () => {
+        showSlide(currentSlide + 1);
+    });
+
+    prevBtn.addEventListener('click', () => {
+        showSlide(currentSlide - 1);
+    });
+
+    pageNums.forEach((num, index) => {
+        num.addEventListener('click', () => {
+            showSlide(index);
         });
+    });
+
+    arrowBtns.forEach(btn => {
+        btn.addEventListener('click', (event) => {
+            if(e.target.classList.contains('next')){
+                showSlide(currentSlide + 1);
+            } else {
+                showSlide(currentSlide - 1);
+            }
+        });
+    });
+
+    showSlide(0);
+});

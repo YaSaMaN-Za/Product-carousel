@@ -12,6 +12,7 @@ body {
     align-items: center;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     background: rgb(247, 235, 246);
+    gap: 20px;
 }
 
 .carousel {
@@ -34,9 +35,6 @@ body {
     display: block;
 }
 
-
-
-
 .product {
     height: 100%;
     display: flex;
@@ -46,20 +44,23 @@ body {
     gap: 20px;
     padding: 20px;
 }
+
 .product-image img {
     width: 200px;
     height: 200px;
     object-fit: contain;
 }
+
 .product h2{
     font-size: 24px;
 }
+
 .product p {
     font-size: 22px;
     font-weight:bold;
-     color: #efabfb;
-     
+    color: #efabfb; 
 }
+
 .buy-btn{
     padding: 10px 20px;
     border: none;
@@ -74,52 +75,97 @@ body {
     background: #efc4f7;
 }
 
-/* استایل pagination آخری */
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #333;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: 0.2s;
+    z-index: 10;
+}
+.arrow:hover {
+    background: #efc4f7;
+    color: white;
+}
+.arrow.prev {
+    left: 15px;
+}
+.arrow.next {
+    right: 15px;
+}
+
 .pagination-minimal {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  font-size: 15px;
-  margin-top: 20px;
+  gap: 8px;
+  font-size: 16px;
+  margin-top: 10px;
 }
 
 .pagination-minimal .label {
-  margin-right: 8px;
   font-weight: 500;
   color: #333;
+  margin-right: 8px;
 }
 
-.pagination-minimal button {
+.pagination-minimal .page-num {
   background: transparent;
-  color: #333;
   border: none;
-  padding: 6px 10px;
-  border-radius: 4px;
+  padding: 8px 14px;
   cursor: pointer;
+  color: #333;
+  border-radius: 6px;
+  position: relative;
   transition: all 0.2s ease;
-  font-family: inherit;
 }
 
-.pagination-minimal button:hover {
+.pagination-minimal .page-num:hover {
   background: #f0e0ef;
 }
 
-.pagination-minimal button.active {
-  background: #efc4f7;
-  color: #fff;
+
+.pagination-minimal .page-num.active {
+  background: #efabfb;
+  color: white;
+  font-weight: bold;
 }
 
-.pagination-minimal .arrow {
-  color: #efc4f7;
+.pagination-minimal .page-num.active::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 8px solid #efabfb;
+}
+
+.pagination-minimal .arrow-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #efabfb;
+  padding: 5px 8px;
   font-weight: bold;
-  font-size: 18px;
-  padding: 6px 8px;
+  transition: 0.2s;
+}
+.pagination-minimal .arrow-btn:hover {
+  color: #d88ae0;
 }
 
 .pagination-minimal .dots {
-  color: #efc4f7;
-  padding: 0 5px;
+  color: #efabfb;
+  letter-spacing: 2px;
   user-select: none;
 }
