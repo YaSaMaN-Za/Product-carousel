@@ -56,7 +56,9 @@ body {
 }
 .product p {
     font-size: 22px;
-    font-weight: bol#efabfb;
+    font-weight:bold;
+     color: #efabfb;
+     
 }
 .buy-btn{
     padding: 10px 20px;
