@@ -1,0 +1,135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background: rgb(247, 235, 246);
+}
+
+.carousel {
+    position: relative;
+    width: 350px;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgb(246, 225, 243);
+    box-shadow: 0 8px 25px rgba(116, 114, 116, 0.3);
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    animation: fade 0.4s ease;
+}
+
+.slide.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {opacity: 0.4; transform: scale(0.98);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+.product {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+.product-image img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}
+.product h2{
+    font-size: 24px;
+}
+.product p {
+    font-size: 22px;
+    font-weight: bol#efabfb;
+}
+.buy-btn{
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: rgb(143, 140, 140);
+    font-size: 16px;
+    cursor: pointer;
+    color: aliceblue;
+    transition: 0.2s;
+}
+.buy-btn:hover{
+    background: #efc4f7;
+}
+
+/* استایل pagination آخری */
+.pagination-minimal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 15px;
+  margin-top: 20px;
+}
+
+.pagination-minimal .label {
+  margin-right: 8px;
+  font-weight: 500;
+  color: #333;
+}
+
+.pagination-minimal button {
+  background: transparent;
+  color: #333;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.pagination-minimal button:hover {
+  background: #f0e0ef;
+}
+
+.pagination-minimal button.active {
+  background: #efc4f7;
+  color: #fff;
+}
+
+.pagination-minimal .arrow {
+  color: #efc4f7;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 6px 8px;
+}
+
+.pagination-minimal .dots {
+  color: #efc4f7;
+  padding: 0 5px;
+  user-select: none;
+}
+
+/* رسپانسیو */
+@media (max-width: 400px) {
+  .carousel { width: 90%; height: 430px; }
+  .pagination-minimal button:not(.active):not(.arrow) {
+    display: none; 
+  }
+  .pagination-minimal .dots { display: none; }
+}

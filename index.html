@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom 07 - Product Carousel</title>
+    <link rel="stylesheet" href="./assets/styles/main.css">
+</head>
+<body>
+    <div class="carousel">
+        <div class="slide active">
+            <div class="product">
+                <div class="product-image"><img src="./assets/image/1.webp" alt="Watch"></div>
+                <h2>Old Watch</h2>
+                <p>$49</p>
+                <button class="buy-btn">buy now</button>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="product">
+                <div class="product-image"><img src="./assets/image/2.webp" alt="Handsfree"></div>
+                <h2>Wireless Headphone</h2>
+                <p>$189</p>
+                <button class="buy-btn">buy now</button>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="product">
+                <div class="product-image"><img src="./assets/image/4.webp" alt="Handy"></div>
+                <h2>Smart phone</h2>
+                <p>$999</p>
+                <button class="buy-btn">buy now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- استایل pagination آخری با فلش آبی -->
+    <div class="pagination-minimal">
+      <span class="label">PAGE</span>
+      <button class="arrow" id="prevBtn"><</button>
+      
+      <button class="page-num active">1</button>
+      <button class="page-num">2</button>
+      <button class="page-num">3</button>
+      
+      <span class="dots">.........</span>
+      <button class="page-num">10</button>
+      <button class="page-num">11</button>
+      
+      <button class="arrow" id="nextBtn">></button>
+    </div>
+
+    <script>
+        let slides = document.querySelectorAll(".slide");
+        let pageNums = document.querySelectorAll(".page-num");
+        let prevBtn = document.getElementById("prevBtn");
+        let nextBtn = document.getElementById("nextBtn");
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+          if(index >= totalSlides) currentIndex = 0;
+          else if(index < 0) currentIndex = totalSlides - 1;
+          else currentIndex = index;
+
+          slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === currentIndex);
+          });
+
+          pageNums.forEach((btn, i) => {
+            btn.classList.toggle("active", i === currentIndex);
+          });
+        }
+
+        nextBtn.addEventListener("click", () => {
+          showSlide(currentIndex + 1);
+        });
+
+        prevBtn.addEventListener("click", () => {
+          showSlide(currentIndex - 1);
+        });
+
+        pageNums.forEach((btn, i) => {
+          btn.addEventListener("click", () => {
+            showSlide(i);
+          });
+        });
+    </script>
+</body>
+</html>
