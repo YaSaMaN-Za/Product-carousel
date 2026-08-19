@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     arrowBtns.forEach(btn => {
         btn.addEventListener('click', (event) => {
-            if(e.target.classList.contains('next')){
+            if(event.target.classList.contains('next')){
                 showSlide(currentSlide + 1);
             } else {
                 showSlide(currentSlide - 1);
